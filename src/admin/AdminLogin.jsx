@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Lock, Eye, EyeOff } from 'lucide-react'
-import axios from 'axios'
+import api from "../utils/api";
 import toast from 'react-hot-toast'
 import './Admin.css'
 
@@ -15,7 +15,7 @@ export default function AdminLogin() {
     e.preventDefault()
     setLoading(true)
     try {
-      const res = await axios.post('/api/admin/login', form)
+      const res = await api.post('/api/admin/login', form)
       localStorage.setItem('np_admin_token', res.data.token)
       toast.success('Welcome back!')
       navigate('/np-admin-x7k/dashboard')

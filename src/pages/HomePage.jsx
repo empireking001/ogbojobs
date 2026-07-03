@@ -4,7 +4,7 @@ import { Newspaper, Landmark, GraduationCap, ArrowRight, TrendingUp } from 'luci
 import SEOHead from '../components/SEOHead'
 import AdSlot from '../components/AdSlot'
 import NewsCard from '../components/NewsCard'
-import axios from 'axios'
+import api from "../utils/api";
 import './HomePage.css'
 
 export default function HomePage() {
@@ -12,7 +12,7 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    axios.get('/api/news?limit=6')
+    api.get('/api/news?limit=6')
       .then(r => setLatestNews(r.data.articles || []))
       .catch(() => setLatestNews([]))
       .finally(() => setLoading(false))

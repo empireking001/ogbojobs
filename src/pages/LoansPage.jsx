@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Landmark, ExternalLink, CheckCircle, Star, Filter, ChevronDown } from 'lucide-react'
 import SEOHead from '../components/SEOHead'
 import AdSlot from '../components/AdSlot'
-import axios from 'axios'
+import api from "../utils/api";
 import './LoansPage.css'
 
 const TYPES = ['All', 'personal', 'business', 'student', 'mortgage', 'payday']
@@ -26,7 +26,7 @@ export default function LoansPage() {
     const params = { sort }
     if (type !== 'All') params.type = type
     if (collateral !== 'any') params.collateral = collateral
-    axios.get('/api/loans', { params })
+    api.get('/api/loans', { params })
       .then(r => setLoans(r.data.loans || []))
       .catch(() => setLoans([]))
       .finally(() => setLoading(false))

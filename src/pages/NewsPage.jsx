@@ -4,7 +4,7 @@ import { Search, RefreshCw } from 'lucide-react'
 import SEOHead from '../components/SEOHead'
 import AdSlot from '../components/AdSlot'
 import NewsCard from '../components/NewsCard'
-import axios from 'axios'
+import api from "../utils/api";
 import './NewsPage.css'
 
 const CATEGORIES = ['All', 'Politics', 'Business', 'Sports', 'Entertainment', 'Technology', 'Health', 'Education']
@@ -24,7 +24,7 @@ export default function NewsPage() {
       const params = {}
       if (activeCategory !== 'All') params.category = activeCategory
       if (search) params.q = search
-      const res = await axios.get('/api/news', { params })
+      const res = await api.get('/api/news', { params })
       setArticles(res.data.articles || [])
     } catch {
       setArticles([])

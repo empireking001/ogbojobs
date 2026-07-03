@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { GraduationCap, ExternalLink, Calendar, CheckCircle, Search, MapPin } from 'lucide-react'
 import SEOHead from '../components/SEOHead'
 import AdSlot from '../components/AdSlot'
-import axios from 'axios'
+import api from "../utils/api";
 import { format, isPast } from 'date-fns'
 import './ScholarshipsPage.css'
 
@@ -28,7 +28,7 @@ export default function ScholarshipsPage() {
     if (category !== 'All') params.category = category
     if (search) params.q = search
 
-    axios.get('/api/scholarships', { params })
+    api.get('/api/scholarships', { params })
       .then(r => {
         setItems(r.data.scholarships || [])
         setTotalPages(r.data.pages || 1)
@@ -43,7 +43,7 @@ export default function ScholarshipsPage() {
     const params = { page: 1, limit: 15 }
     if (level !== 'All') params.level = level
     if (search) params.q = search
-    axios.get('/api/scholarships', { params })
+    api.get('/api/scholarships', { params })
       .then(r => setItems(r.data.scholarships || []))
   }
 

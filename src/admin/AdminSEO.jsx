@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Search, Globe, FileText, Zap, RefreshCw, Save, Code } from 'lucide-react'
-import axios from 'axios'
+import api from '../utils/api'
 import toast from 'react-hot-toast'
 
 function authHeaders() {
@@ -21,7 +21,7 @@ export default function AdminSEO() {
 
   useEffect(() => {
     // Load SEO for active page
-    axios.get(`/api/seo/${activePage}`, { headers: authHeaders() })
+    api.get(`/api/seo/${activePage}`, { headers: authHeaders() })
       .then(r => setSeoData(r.data || {}))
       .catch(() => setSeoData({}))
   }, [activePage])
@@ -34,7 +34,7 @@ export default function AdminSEO() {
   const saveMeta = async () => {
     setSaving(true)
     try {
-      await axios.put(`/api/seo/${activePage}`, seoData, { headers: authHeaders() })
+      await api.put(`/api/seo/${activePage}`, seoData, { headers: authHeaders() })
       toast.success(`SEO for "${activePage}" saved!`)
     } catch {
       toast.error('Save failed')
@@ -46,7 +46,7 @@ export default function AdminSEO() {
   const saveRobots = async () => {
     setSaving(true)
     try {
-      await axios.post('/api/seo/robots', { content: robots }, { headers: authHeaders() })
+      await api.post('/api/seo/robots', { content: robots }, { headers: authHeaders() })
       toast.success('robots.txt updated!')
     } catch {
       toast.error('Failed to update robots.txt')
@@ -59,7 +59,7 @@ export default function AdminSEO() {
     setPinging(true)
     try {
       const urls = indexNowUrls.split('\n').map(u => u.trim()).filter(Boolean)
-      await axios.post('/api/seo/indexnow', { urls }, { headers: authHeaders() })
+      await api.post('/api/seo/indexnow', { urls }, { headers: authHeaders() })
       toast.success(`Pinged IndexNow with ${urls.length} URLs!`)
     } catch {
       toast.error('IndexNow ping failed')
@@ -71,7 +71,7 @@ export default function AdminSEO() {
   const triggerNewsFetch = async () => {
     setFetching(true)
     try {
-      await axios.post('/api/seo/fetch-news', {}, { headers: authHeaders() })
+      await api.post('/api/seo/fetch-news', {}, { headers: authHeaders() })
       toast.success('News fetch triggered in background!')
     } catch {
       toast.error('Failed')

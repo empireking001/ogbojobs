@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Plus, Trash2, Edit2, X, Save } from 'lucide-react'
-import axios from 'axios'
+import api from "../utils/api";
 import toast from 'react-hot-toast'
 
 function authHeaders() {
@@ -24,7 +24,7 @@ export default function AdminLoans() {
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
-    axios.get('/api/loans', { headers: authHeaders() })
+    api.get('/api/loans', { headers: authHeaders() })
       .then(r => setLoans(r.data.loans || []))
       .catch(() => toast.error('Failed to load loans'))
       .finally(() => setLoading(false))
@@ -55,11 +55,11 @@ export default function AdminLoans() {
         rating: Number(form.rating),
       }
       if (editing) {
-        const res = await axios.put(`/api/loans/${editing}`, payload, { headers: authHeaders() })
+        const res = await api.put(`/api/loans/${editing}`, payload, { headers: authHeaders() })
         setLoans(loans.map(l => l._id === editing ? res.data : l))
         toast.success('Loan updated!')
       } else {
-        const res = await axios.post('/api/loans', payload, { headers: authHeaders() })
+        const res = await api.post('/api/loans', payload, { headers: authHeaders() })
         setLoans([res.data, ...loans])
         toast.success('Loan added!')
       }
@@ -74,7 +74,7 @@ export default function AdminLoans() {
   const deleteLoan = async (id) => {
     if (!confirm('Delete this loan?')) return
     try {
-      await axios.delete(`/api/loans/${id}`, { headers: authHeaders() })
+      await api.delete(`/api/loans/${id}`, { headers: authHeaders() })
       setLoans(loans.filter(l => l._id !== id))
       toast.success('Loan deleted')
     } catch {

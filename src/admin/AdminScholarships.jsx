@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Plus, Trash2, Edit2, X, Save, CheckCircle } from 'lucide-react'
-import axios from 'axios'
+import api from "../utils/api";
 import toast from 'react-hot-toast'
 import { format } from 'date-fns'
 
@@ -25,7 +25,7 @@ export default function AdminScholarships() {
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
-    axios.get('/api/scholarships?limit=100', { headers: authHeaders() })
+    api.get('/api/scholarships?limit=100', { headers: authHeaders() })
       .then(r => setItems(r.data.scholarships || []))
       .catch(() => toast.error('Failed to load scholarships'))
       .finally(() => setLoading(false))
@@ -53,11 +53,11 @@ export default function AdminScholarships() {
         deadline: form.deadline ? new Date(form.deadline) : null,
       }
       if (editing) {
-        const res = await axios.put(`/api/scholarships/${editing}`, payload, { headers: authHeaders() })
+        const res = await aoi.put(`/api/scholarships/${editing}`, payload, { headers: authHeaders() })
         setItems(items.map(i => i._id === editing ? res.data : i))
         toast.success('Scholarship updated!')
       } else {
-        const res = await axios.post('/api/scholarships', payload, { headers: authHeaders() })
+        const res = await api.post('/api/scholarships', payload, { headers: authHeaders() })
         setItems([res.data, ...items])
         toast.success('Scholarship added!')
       }
@@ -72,7 +72,7 @@ export default function AdminScholarships() {
   const deleteItem = async (id) => {
     if (!confirm('Delete this scholarship?')) return
     try {
-      await axios.delete(`/api/scholarships/${id}`, { headers: authHeaders() })
+      await api.delete(`/api/scholarships/${id}`, { headers: authHeaders() })
       setItems(items.filter(i => i._id !== id))
       toast.success('Deleted')
     } catch {

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Newspaper, Landmark, GraduationCap, RefreshCw, TrendingUp, Clock } from 'lucide-react'
-import axios from 'axios'
+import api from "../utils/api";
 import toast from 'react-hot-toast'
 import { formatDistanceToNow } from 'date-fns'
 import './Admin.css'
@@ -15,7 +15,7 @@ export default function AdminDashboard() {
   const [fetching, setFetching] = useState(false)
 
   useEffect(() => {
-    axios.get('/api/admin/stats', { headers: authHeaders() })
+    api.get('/api/admin/stats', { headers: authHeaders() })
       .then(r => setStats(r.data))
       .catch(() => toast.error('Failed to load stats'))
       .finally(() => setLoading(false))
@@ -24,7 +24,7 @@ export default function AdminDashboard() {
   const triggerFetch = async () => {
     setFetching(true)
     try {
-      await axios.post('/api/seo/fetch-news', {}, { headers: authHeaders() })
+      await api.post('/api/seo/fetch-news', {}, { headers: authHeaders() })
       toast.success('News fetch triggered! Check back in a minute.')
     } catch {
       toast.error('Failed to trigger fetch')

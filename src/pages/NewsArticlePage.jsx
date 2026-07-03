@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import { Clock, ArrowLeft, ExternalLink, Share2 } from 'lucide-react'
 import SEOHead from '../components/SEOHead'
 import AdSlot from '../components/AdSlot'
-import axios from 'axios'
+import api from "../utils/api";
 import { format } from 'date-fns'
 import toast from 'react-hot-toast'
 import './NewsArticlePage.css'
@@ -16,11 +16,11 @@ export default function NewsArticlePage() {
 
   useEffect(() => {
     setLoading(true)
-    axios.get(`/api/news/${slug}`)
+    api.get(`/api/news/${slug}`)
       .then(r => {
         setArticle(r.data)
         // Fetch related by category
-        return axios.get(`/api/news?category=${r.data.category}&limit=4`)
+        return api.get(`/api/news?category=${r.data.category}&limit=4`)
       })
       .then(r => setRelated(r.data.articles?.filter(a => a.slug !== slug).slice(0, 3) || []))
       .catch(() => setArticle(null))

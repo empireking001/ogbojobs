@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Search, Trash2, RefreshCw, ExternalLink, Filter } from 'lucide-react'
-import axios from 'axios'
+import api from "../utils/api";
 import toast from 'react-hot-toast'
 import { formatDistanceToNow } from 'date-fns'
 
@@ -25,7 +25,7 @@ export default function AdminNews() {
       const params = { limit: 30, page }
       if (category !== 'All') params.category = category
       if (search) params.q = search
-      const res = await axios.get('/api/news', { params, headers: authHeaders() })
+      const res = await api.get('/api/news', { params, headers: authHeaders() })
       setArticles(res.data.articles || [])
       setTotalPages(res.data.pages || 1)
     } catch {
@@ -46,7 +46,7 @@ export default function AdminNews() {
   const deleteArticle = async (id) => {
     if (!confirm('Delete this article?')) return
     try {
-      await axios.delete(`/api/news/${id}`, { headers: authHeaders() })
+      await api.delete(`/api/news/${id}`, { headers: authHeaders() })
       setArticles(articles.filter(a => a._id !== id))
       toast.success('Article deleted')
     } catch {
@@ -56,7 +56,7 @@ export default function AdminNews() {
 
   const updateCategory = async (id, newCat) => {
     try {
-      await axios.patch(`/api/news/${id}`, { category: newCat }, { headers: authHeaders() })
+      await api.patch(`/api/news/${id}`, { category: newCat }, { headers: authHeaders() })
       setArticles(articles.map(a => a._id === id ? { ...a, category: newCat } : a))
       toast.success('Category updated')
     } catch {
@@ -67,7 +67,7 @@ export default function AdminNews() {
   const triggerFetch = async () => {
     setFetching(true)
     try {
-      await axios.post('/api/seo/fetch-news', {}, { headers: authHeaders() })
+      await api.post('/api/seo/fetch-news', {}, { headers: authHeaders() })
       toast.success('News fetch started! Refresh in 1 minute.')
     } catch {
       toast.error('Fetch failed')
